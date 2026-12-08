@@ -150,11 +150,22 @@
     return;
   }
 
+  // El video espera a que la página termine de cargar, para no competir con la
+  // imagen principal ni retrasar los primeros clics
+  var listo = false;
   function tryPlayVideo(){
+    if(!listo) return;
     var p = heroVideo.play();
     if(p && p.catch) p.catch(function(){});
   }
-  tryPlayVideo();
+  function arrancar(){
+    listo = true;
+    heroVideo.preload = 'auto';
+    heroVideo.autoplay = true;
+    tryPlayVideo();
+  }
+  if(document.readyState === 'complete'){ setTimeout(arrancar, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(arrancar, 300); }); }
 
   var events = ['touchstart', 'scroll', 'click'];
   function onFirstInteraction(){
