@@ -602,3 +602,4 @@ a.project-card .project-info::after{content:'Ver servicio →';display:block;mar
   .svc-steps{grid-template-columns:1fr;gap:12px;}
   .svc-steps li{padding:18px;}
 }
+.fleet-card.has-video .fleet-info::after{content:'Ver video en TikTok ▶';}
