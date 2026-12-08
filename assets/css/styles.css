@@ -603,3 +603,6 @@ a.project-card .project-info::after{content:'Ver servicio →';display:block;mar
   .svc-steps li{padding:18px;}
 }
 .fleet-card.has-video .fleet-info::after{content:'Ver video en TikTok ▶';}
+/* En celulares los botones de la portada de cada servicio van uno debajo del otro,
+   así no cambian de fila cuando termina de cargar la tipografía */
+@media (max-width:480px){.svc-hero .hero-ctas a{flex:1 1 100%;text-align:center;}}
