@@ -80,6 +80,7 @@ Desde la laptop se sigue recomendando `npm run build` y `npm test` antes de subi
 - Flota: 15 unidades. 7 grúas: Luna 50 t, Grove 40 t, Terex 30 t, Sany STC300 30 t, Lorain 28 t, Sany STC250 25 t, P&H Omega 20 t.
 - Tocar una tarjeta de grúa abre su video de TikTok; si no tiene video, lleva al catálogo.
 - DNS en Cloudflare en nube gris (no activar proxy naranja). No borrar el registro TXT `_github-pages-challenge`.
+- DNSSEC activado (10-dic-2026, dominio registrado en Cloudflare) y registros CAA: solo Let's Encrypt puede emitir certificados (el que usa GitHub Pages), sin comodines; avisos a info@. Si algún día se cambia de hosting a uno que use otra autoridad, agregar su CAA.
 - Commits sin firma de Claude.
 
 ### Pendientes
