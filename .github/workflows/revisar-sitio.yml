@@ -1,7 +1,10 @@
 name: Revisar sitio
 
 # Se ejecuta en cada cambio subido a main y en cada propuesta de cambio (pull request).
-# Si algo falla, GitHub envía un correo al dueño del repositorio.
+# - En todos los casos: arma el sitio (npm run build) y lo revisa (npm test).
+# - Solo en main: si la revisión pasa, publica en GitHub Pages lo que se acaba de armar.
+#   Así se puede editar desde github.com sin compilar en la laptop.
+# Si algo falla, GitHub envía un correo y el sitio publicado no cambia.
 on:
   push:
     branches: [main]
@@ -11,6 +14,11 @@ on:
 # Permisos mínimos: solo lectura del repositorio
 permissions:
   contents: read
+
+# Una publicación a la vez; si llegan dos cambios seguidos, se publica el último.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   revisar:
@@ -25,13 +33,33 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Verificar que docs/ esté actualizado
+      - name: Armar el sitio (npm run build)
         run: |
-          node build.js
+          npm run build
           if ! git diff --quiet -- docs; then
-            echo "::error::La carpeta docs/ no coincide con los archivos fuente. Ejecuta 'npm run build' antes de subir los cambios."
-            git diff --stat -- docs
-            exit 1
+            echo "::notice::docs/ en el repositorio no estaba al día; se publica la versión recién armada."
           fi
       - name: Revisar el sitio en celular y PC
         run: npm test
+      - name: Preparar la publicación
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  publicar:
+    # Solo publica cambios de main, y solo si la revisión pasó.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: revisar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -85,8 +85,11 @@ archivo `public/CNAME` con el dominio dentro, compila con `npm run build` y publ
 
 ## 7. Publicar cambios
 
-El sitio se publica con **GitHub Pages** desde la carpeta `docs/` de la rama `main`
-(repositorio `gruasequinoccialec-coder/equinoccial-site`). Después de compilar:
+El sitio se publica con **GitHub Pages** mediante **GitHub Actions** (repositorio
+`gruasequinoccialec-coder/equinoccial-site`, rama `main`). Cada vez que se sube un cambio a `main`,
+GitHub arma el sitio (`npm run build`), lo revisa (`npm test`) y, solo si todo pasa, lo publica.
+
+Desde la laptop, después de compilar:
 
 ```
 git add .
@@ -94,4 +97,6 @@ git commit -m "Describe aquí el cambio"
 git push
 ```
 
-En uno o dos minutos el sitio publicado se actualiza.
+Sin laptop: edita el archivo en github.com (en `pages/`, `partials/`, `assets/`…) y haz "Commit
+changes" en `main`. El avance se ve en la pestaña **Actions**; en unos minutos el sitio se actualiza.
+Si la revisión falla, el sitio no cambia y GitHub avisa por correo.

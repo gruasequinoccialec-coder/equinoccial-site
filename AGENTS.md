@@ -6,7 +6,7 @@ Guía para asistentes de programación que trabajen en este repositorio.
 
 Sitio web estático de Equinoccial (Maniobras e Izajes — alquiler de grúas e izajes industriales, Ambato, Ecuador). Sin framework: HTML/CSS/JS plano ensamblado por un pequeño script de Node.js. Todo el contenido del sitio está en español.
 
-Repositorio: `gruasequinoccialec-coder/equinoccial-site` (rama `main`). Se publica con GitHub Pages desde la carpeta `docs/`.
+Repositorio: `gruasequinoccialec-coder/equinoccial-site` (rama `main`). Se publica con GitHub Pages mediante GitHub Actions: en cada push a `main`, el flujo arma `docs/` con `npm run build`, corre `npm test` y publica solo si pasa.
 
 ## Comandos
 
@@ -16,7 +16,7 @@ npm run serve   # npx serve docs — sirve docs/ en local (ej. http://localhost:
 npm test        # revisa docs/ en un navegador real (celular y PC): errores, enlaces, menú, formulario y mapa
 ```
 
-`npm test` usa Playwright (`npm install` y `npx playwright install chromium` la primera vez). La misma revisión corre en GitHub Actions (`.github/workflows/revisar-sitio.yml`) en cada push a `main` y en cada pull request, y además verifica que `docs/` coincida con lo que genera `npm run build`. Si falla, GitHub avisa por correo.
+`npm test` usa Playwright (`npm install` y `npx playwright install chromium` la primera vez). La misma revisión corre en GitHub Actions (`.github/workflows/revisar-sitio.yml`) en cada push a `main` y en cada pull request: arma el sitio con `npm run build` y corre `npm test`. En `main`, si pasa, publica en GitHub Pages el `docs/` recién armado (trabajo "publicar"); si falla, no publica nada y GitHub avisa por correo.
 
 Alternativa para ver el sitio en local: extensión "Live Server" de VS Code sobre `docs/index.html` (después de `npm run build`).
 
@@ -62,4 +62,28 @@ Los datos están en el bloque `<script type="application/json" id="coverageData"
 
 ## Publicar
 
-Después de `npm run build` (y `npm test`), hacer commit de los cambios (incluida `docs/`) y `git push` a `main`. GitHub Pages actualiza el sitio en uno o dos minutos.
+Basta con subir los cambios de los archivos fuente a `main` (con `git push` o editando directamente en github.com). GitHub Actions arma el sitio, lo revisa y, si todo pasa, lo publica en GitHub Pages en unos minutos. En Settings → Pages, "Source" debe estar en **GitHub Actions**.
+
+Desde la laptop se sigue recomendando `npm run build` y `npm test` antes de subir, y hacer commit también de `docs/` para que quede al día en el repositorio (sirve de respaldo). Si `docs/` en el repositorio queda desactualizado (por ejemplo, tras editar en github.com), no afecta al sitio publicado: lo que se publica siempre es lo que arma GitHub Actions.
+
+## Decisiones del cliente y pendientes
+
+### Decisiones del cliente
+
+- La cifra "100t capacidad máxima" es correcta (la pidió el cliente).
+- Blog oculto hasta tener artículos.
+- WhatsApp y emergencias: +593 96 875 9686. Otros teléfonos: +593 98 814 5824, +593 98 361 6335.
+- Correo de contacto: info@gruasequinoccial.com.
+- Flota: 15 unidades. 7 grúas: Luna 50 t, Grove 40 t, Terex 30 t, Sany STC300 30 t, Lorain 28 t, Sany STC250 25 t, P&H Omega 20 t.
+- Tocar una tarjeta de grúa abre su video de TikTok; si no tiene video, lleva al catálogo.
+- DNS en Cloudflare en nube gris (no activar proxy naranja). No borrar el registro TXT `_github-pages-challenge`.
+- Commits sin firma de Claude.
+
+### Pendientes
+
+- Videos de TikTok de la Grove, la Terex y la Lorain.
+- Alcance de la Sany STC300 (sin jib y con jib).
+- Videos repetidos en el mapa: Huambaló = Salcedo (Luna) y Macas = Sangay.
+- Fotos reales de camiones grúa, montacargas y rescate.
+- Revisar Search Console desde mediados de diciembre.
+- Perfil de Google: subir logo y pedir reseñas.
