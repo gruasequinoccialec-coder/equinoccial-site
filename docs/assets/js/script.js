@@ -1,3 +1,11 @@
+// Protección contra "clickjacking": el sitio no puede mostrarse dentro de otra página (iframe).
+// GitHub Pages no permite enviar la cabecera X-Frame-Options, por eso se hace aquí.
+(function(){
+  if(window.top === window.self) return;
+  try { window.top.location.replace(window.location.href); }
+  catch(e){ document.documentElement.style.display = 'none'; }
+})();
+
 // Menú móvil
 (function(){
   var hamburger = document.getElementById('hamburgerBtn');

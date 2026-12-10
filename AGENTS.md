@@ -43,7 +43,10 @@ Sistema de ensamblado por plantillas:
 - **Tipografías locales** en `assets/fonts/` (Inter y Barlow Semi Condensed, licencia OFL): no se cargan recursos de Google ni de otros dominios al abrir la página.
 - **Imágenes livianas para celular**: si existe `assets/img/NOMBRE-480.jpg`, `build.js` agrega `srcset` automáticamente. Al subir una foto nueva de más de 600 px de ancho, crear también su versión de 480 px.
 - El enlace de video de cada trabajo del mapa solo se muestra si empieza con `https://`.
-- GitHub Actions corre con permisos de solo lectura.
+- GitHub Actions corre con permisos de solo lectura y sin guardar credenciales (`persist-credentials: false`). Dependabot (`.github/dependabot.yml`) abre un pull request mensual si hay versiones nuevas de las acciones.
+- **Protección contra iframes (clickjacking)**: GitHub Pages no permite cabeceras propias, así que `assets/js/script.js` impide que el sitio se muestre dentro de otra página. La CSP además bloquea iframes, workers y plugins (`frame-src`, `worker-src`, `object-src` en `'none'`).
+- **`public/.well-known/security.txt`**: contacto para reportar problemas de seguridad. Tiene fecha de vencimiento (`Expires`): renovarla un año más antes de que venza (`npm test` avisa 30 días antes).
+- **Respuesta al toque**: los efectos de "pasar el mouse" (`:hover`) van dentro de `@media (hover:hover)` para que en iPhone un solo toque abra el enlace; en celular hay un efecto al tocar (`:active`). Al agregar un `:hover` nuevo, ponerlo dentro de ese bloque. `npm test` falla si un toque tarda más de 200 ms en responder.
 
 ## Tareas comunes
 

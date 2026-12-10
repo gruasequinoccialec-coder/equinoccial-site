@@ -7,6 +7,8 @@
  *  - que el menú móvil abra y cierre
  *  - que el formulario no se envíe vacío ni sin aceptar la privacidad
  *  - que el mapa de cobertura muestre un punto por trabajo y que cada punto funcione
+ *  - seguridad: política CSP en cada página, enlaces externos con rel="noopener", security.txt vigente
+ *  - que los botones respondan rápido al tocarlos en celular
  * Si algo falla, termina con error y GitHub avisa por correo.
  */
 import http from "node:http";
@@ -56,6 +58,24 @@ for (const page of PAGES) {
 }
 ok(`${revisados} enlaces y archivos revisados`);
 
+// 1b) Seguridad
+console.log("\nSeguridad");
+{
+  let sinCsp = 0, sinNoopener = 0;
+  for (const page of PAGES) {
+    const html = fs.readFileSync(path.join(ROOT, page), "utf-8");
+    if (!/http-equiv="Content-Security-Policy"[^>]*frame-src 'none'/.test(html)) sinCsp++;
+    for (const [tag] of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) if (!/rel="[^"]*noopener/.test(tag)) { sinNoopener++; fallo(`${page}: enlace que abre otra pestaña sin rel="noopener": ${tag.slice(0, 80)}`); }
+  }
+  if (sinCsp) fallo(`${sinCsp} página(s) sin la política de seguridad (CSP) completa`); else ok("política de seguridad (CSP) en todas las páginas");
+  if (!sinNoopener) ok('enlaces externos con rel="noopener"');
+  const st = path.join(ROOT, ".well-known", "security.txt");
+  const exp = fs.existsSync(st) && (fs.readFileSync(st, "utf-8").match(/^Expires: (.+)$/m) || [])[1];
+  if (!exp) fallo("falta public/.well-known/security.txt");
+  else if (new Date(exp) - Date.now() < 30 * 864e5) fallo(`public/.well-known/security.txt vence el ${exp.slice(0, 10)}: actualiza la fecha Expires (un año más)`);
+  else ok(`security.txt vigente hasta ${exp.slice(0, 10)}`);
+}
+
 // 2) Navegador real: celular y PC
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 for (const [nombre, viewport, movil] of [["celular", { width: 390, height: 844 }, true], ["PC", { width: 1440, height: 900 }, false]]) {
@@ -63,6 +83,8 @@ for (const [nombre, viewport, movil] of [["celular", { width: 390, height: 844 }
   const ctx = await browser.newContext({ viewport, isMobile: movil, hasTouch: movil });
   await ctx.route(/web3forms\.com/, (r) => r.abort()); // sin internet externo
   const page = await ctx.newPage();
+  // Mide cuánto tarda la página en reaccionar a cada toque o clic (Event Timing del navegador)
+  await page.addInitScript(() => { window.__lentos = []; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (e.interactionId) window.__lentos.push(Math.round(e.duration)); })).observe({ type: "event", durationThreshold: 16, buffered: true }); } catch (e) {} });
   const jsErr = [];
   page.on("pageerror", (e) => jsErr.push(e.message));
   page.on("console", (m) => { if (m.type() === "error" && /Content Security Policy|Refused to/i.test(m.text())) jsErr.push("bloqueado por la política de seguridad: " + m.text().slice(0, 160)); });
@@ -130,6 +152,10 @@ for (const [nombre, viewport, movil] of [["celular", { width: 390, height: 844 }
     if (sinAbrir) fallo(`${sinAbrir} punto(s) del mapa no se pueden tocar porque están tapados`);
     else if (puntos === esperados) ok(`mapa de cobertura: ${puntos} puntos, todos funcionan`);
   }
+  // Respuesta al toque: un clic debe mostrar su efecto en menos de 200 ms (límite "bueno" de Google)
+  const maxMs = await page.evaluate(() => Math.max(0, ...window.__lentos));
+  if (maxMs > 200) fallo(`un toque tardó ${maxMs} ms en responder (debería ser menos de 200 ms)`);
+  else ok(`respuesta a toques y clics: la más lenta tardó ${maxMs} ms`);
   await ctx.close();
 }
 await browser.close();

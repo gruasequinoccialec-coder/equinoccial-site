@@ -1,0 +1,5 @@
+# Si encuentras un problema de seguridad en este sitio, escríbenos.
+Contact: mailto:info@gruasequinoccial.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://gruasequinoccial.com/.well-known/security.txt
