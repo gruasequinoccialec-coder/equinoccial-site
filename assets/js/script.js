@@ -448,3 +448,30 @@
     cleanUrl();
   });
 })();
+
+// Rediseño: aparición suave de secciones y tarjetas al bajar (una sola vez por elemento).
+// Sin JavaScript o en navegadores viejos todo se ve normal: solo se ocultan si esto corre.
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var grupos = '.projects-grid, .fleet-grid, .why-grid, .action-grid, .svc-steps, .svc-jobs, .blog-grid, .cat-cards';
+  var sueltos = 'section.block > .block-eyebrow, section.block > .section-title, section.block > .section-sub, .rescue, .stats, .coverage-wrap, .quote-wrap, .faq, .svc-intro, .clients-row';
+  // Retrasos cortos y no uniformes: rápido al inicio, más juntos al final
+  var pasos = [0, 60, 110, 150, 185, 215, 240, 260];
+  var items = [];
+  document.querySelectorAll(sueltos).forEach(function(el){ items.push(el); });
+  document.querySelectorAll(grupos).forEach(function(g){
+    Array.prototype.forEach.call(g.children, function(el, i){
+      el.style.setProperty('--rv-d', pasos[Math.min(i % 4, pasos.length - 1)] + 'ms');
+      items.push(el);
+    });
+  });
+  // Las fotos de "En acción" se descubren de arriba hacia abajo
+  document.querySelectorAll('.action-card').forEach(function(el){ el.classList.add('rv-img'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach(function(el){ if(!el.classList.contains('action-card')) el.classList.add('rv'); io.observe(el); });
+  document.querySelectorAll('.action-card').forEach(function(el){ io.observe(el); });
+})();
