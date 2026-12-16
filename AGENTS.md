@@ -28,7 +28,7 @@ Sistema de ensamblado por plantillas:
 - `partials/header.html` / `partials/footer.html` — header con menú y footer con botón de WhatsApp, compartidos por todas las páginas.
 - `pages/*.content.html` — solo el contenido de cada página (sin head/header/footer).
 - `build.js` — define el arreglo `PAGES` (`contentFile`, `outputFile`, `title`, `description`), reemplaza los marcadores, borra y regenera `docs/`, y copia `assets/` a `docs/assets/`.
-- `assets/css/styles.css`, `assets/js/script.js` (menú móvil, video del hero, formulario de cotización), `assets/img/`.
+- `assets/css/styles.css` (estilos base) y `assets/css/rediseno.css` (capa visual del rediseño de dic-2026: tipografía, tarjetas, portada, botones y animaciones; se carga después y manda sobre styles.css), `assets/js/script.js` (menú móvil, video del hero, formulario de cotización), `assets/img/`.
 - `public/` — archivos que van a la raíz del sitio tal cual: favicons, `.nojekyll` y, si se usa dominio propio, `CNAME`.
 - `build.js` también genera `docs/sitemap.xml` y `docs/robots.txt`, y contiene `SITE_URL` (dirección pública usada en etiquetas para redes sociales, sitemap y datos estructurados). Al conectar un dominio propio, cambiar `SITE_URL` y agregar `public/CNAME`.
 - Video del hero: `hero-video-mobile.mp4` (640 px, para pantallas ≤ 700 px) y `hero-video.mp4` (1280 px). Mantenerlos livianos (≈1 MB y ≈3 MB).
@@ -53,7 +53,7 @@ Sistema de ensamblado por plantillas:
 - **Teléfonos y WhatsApp**: teléfonos +593 98 814 5824, +593 96 875 9686 y +593 98 361 6335; WhatsApp oficial y número de emergencias (botón "Llamar ahora" del rescate 24/7): +593 96 875 9686. Aparecen en `partials/footer.html` (lista de contacto y botón flotante), `pages/index.content.html` (bloque de cotización y botón "Llamar ahora"), `assets/js/script.js` (`WHATSAPP_NUMBER` del formulario) y `build.js` (datos para Google). Después: `npm run build`.
 - **Agregar una página**: crear `pages/<nombre>.content.html`, añadirla a `PAGES` en `build.js`, luego `npm run build`.
 - **Blog**: oculto hasta tener artículos (`pages/blog.content.html` se conserva). Para activarlo, quitar los comentarios de su entrada en `PAGES` (`build.js`) y volver a poner el enlace "Blog" en el header y el footer.
-- **Colores / estilos**: `assets/css/styles.css`; los colores de marca están en `:root`.
+- **Colores / estilos**: `assets/css/styles.css`; los colores de marca están en `:root`. Curvas de animación y espaciados del rediseño en el `:root` de `assets/css/rediseno.css`. La aparición al bajar (clases `rv` / `is-in`) está al final de `script.js`; respeta "reducir movimiento".
 
 ## Catálogo técnico
 

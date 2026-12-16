@@ -224,9 +224,11 @@ function version(relPath) {
 
 function build() {
   const cssV = version("assets/css/styles.css");
+  const rdV = version("assets/css/rediseno.css");
   const jsV = version("assets/js/script.js");
   const layout = readFile("partials/layout.html")
     .replace('href="assets/css/styles.css"', 'href="assets/css/styles.css?v=' + cssV + '"')
+    .replace('href="assets/css/rediseno.css"', 'href="assets/css/rediseno.css?v=' + rdV + '"')
     .replace('src="assets/js/script.js"', 'src="assets/js/script.js?v=' + jsV + '"');
   const header = readFile("partials/header.html");
   const footer = readFile("partials/footer.html");

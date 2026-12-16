@@ -1,0 +1,349 @@
+/* ==========================================================================
+   Rediseño (vista previa) — capa visual sobre styles.css
+   Criterios tomados de las skills de diseño de emilkowalski/skills:
+   - emil-design-eng: curvas propias (nunca ease-in), transiciones de
+     propiedades exactas (nada de "all"), respuesta al presionar
+     (scale .97), entradas desde scale .95 + opacidad, nada desde scale(0),
+     salidas más rápidas que entradas, hover solo con mouse.
+   - apple-design: tipografía con tracking negativo en titulares grandes,
+     interlineado corto en display y largo en texto, profundidad con
+     materiales translúcidos, contención (un solo color de acento).
+   - choreograph: una sola entrada por contenedor, retrasos cortos y no
+     uniformes, nada bloquea la interacción mientras anima.
+   - mobile-native: 100svh, zonas seguras del iPhone, sin destello al tocar,
+     botones de al menos 44 px.
+   El contenido (textos, teléfonos, flota, 100t) no cambia: solo el diseño.
+   ========================================================================== */
+
+:root{
+  --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);
+  --surface-1:#131313;
+  --surface-2:#1A1A1A;
+  --hairline:rgba(255,255,255,0.07);
+  --hairline-strong:rgba(255,255,255,0.12);
+  --text-2:#A9A9A9;
+  --gold-soft:rgba(255,193,7,0.10);
+  --radius:14px;
+  --gutter:max(24px, calc((100% - 1200px) / 2));
+  --shadow-card:0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 40px -24px rgba(0,0,0,0.8);
+}
+
+body{
+  background:#0B0B0B;
+  font-feature-settings:"cv11","ss01";
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--gold);color:var(--black);}
+
+/* Ancho máximo legible: el contenido queda centrado en pantallas grandes */
+header, .hero, .stats, section.block, .rescue, .footer-main, .page-hero, .cat-head{
+  padding-left:var(--gutter);padding-right:var(--gutter);
+}
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3{text-wrap:balance;}
+p, .section-sub, .specs{text-wrap:pretty;}
+h1{
+  font-size:clamp(40px, 5.6vw, 76px);
+  line-height:1.02;letter-spacing:-0.022em;
+  max-width:17ch;margin-bottom:24px;
+}
+.section-title{
+  font-size:clamp(30px, 3.4vw, 44px);font-weight:700;
+  line-height:1.05;letter-spacing:-0.015em;margin-bottom:14px;
+  max-width:22ch;
+}
+.section-sub{font-size:16px;line-height:1.6;color:var(--text-2);max-width:56ch;margin-bottom:40px;}
+.eyebrow, .block-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:0.14em;font-weight:600;color:var(--gold);
+  margin-bottom:18px;
+}
+.eyebrow::before, .block-eyebrow::before{
+  content:'';width:22px;height:1px;background:currentColor;opacity:.7;
+}
+
+/* ---------- Header ---------- */
+header{
+  padding-top:14px;padding-bottom:14px;
+  background:rgba(11,11,11,0.72);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid var(--hairline);
+}
+header nav{gap:4px;font-size:14px;align-items:center;}
+.has-dropdown > a{display:block;}
+header nav > a, header nav .has-dropdown > a{
+  padding:8px 12px;border-radius:8px;color:#CFCFCF;
+  transition:color 150ms ease, background-color 150ms ease;
+}
+@media (hover:hover) and (pointer:fine){
+  header nav > a:hover, header nav .has-dropdown > a:hover{color:var(--white);background:rgba(255,255,255,0.06);}
+}
+
+/* Menú desplegable: aparece desde su botón (origen arriba), no de golpe */
+.has-dropdown{padding-bottom:0;margin-bottom:0;}
+.has-dropdown::after{content:'';position:absolute;left:0;right:0;top:100%;height:12px;}
+.dropdown{
+  display:block;top:calc(100% + 10px);
+  background:rgba(22,22,22,0.92);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border:1px solid var(--hairline-strong);border-radius:12px;padding:6px;
+  box-shadow:0 24px 48px -12px rgba(0,0,0,0.7);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(-50%) scale(0.96);transform-origin:top center;
+  transition:opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 0s linear 150ms;
+}
+.has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) scale(1);
+  transition:opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.dropdown a{padding:10px 12px;border-radius:8px;font-size:14px;}
+
+/* ---------- Botones ---------- */
+.btn-primary, .btn-secondary, .rescue .btn-dark, .btn-whatsapp{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;
+  transition:transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.btn-primary{box-shadow:0 1px 0 rgba(255,255,255,0.35) inset, 0 8px 24px -10px rgba(255,193,7,0.6);}
+header .btn-primary{min-height:40px;padding:0 18px;font-size:14px;}
+.btn-secondary{
+  border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.04);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:#FFCB2E;}
+  .btn-secondary:hover{border-color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.08);}
+}
+.btn-primary:active, .btn-secondary:active, .rescue .btn-dark:active, .btn-whatsapp:active,
+.coverage-zoom:active, .coverage-provs button:active, .catalog-jump a:active{transform:scale(0.97);}
+
+/* ---------- Portada ---------- */
+.hero{
+  min-height:min(88svh, 820px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-top:120px;padding-bottom:96px;
+}
+.hero::after{display:none;}
+.hero-overlay{
+  background:
+    linear-gradient(180deg, rgba(11,11,11,0.55) 0%, rgba(11,11,11,0) 30%),
+    linear-gradient(90deg, rgba(11,11,11,0.88) 0%, rgba(11,11,11,0.55) 45%, rgba(11,11,11,0.15) 100%),
+    linear-gradient(0deg, #0B0B0B 0%, rgba(11,11,11,0) 35%);
+}
+.hero p{font-size:18px;line-height:1.6;color:#D2D2D2;max-width:44ch;margin-bottom:36px;}
+.hero-ctas{gap:12px;}
+
+/* Entrada de la portada: una sola coreografía, de arriba hacia abajo.
+   Sucede una vez por visita, por eso puede durar más que un botón. */
+@keyframes rdHeroIn{from{opacity:0;transform:translateY(14px);filter:blur(6px);}to{opacity:1;transform:none;filter:none;}}
+@keyframes rdPosterIn{from{transform:scale(1.06);}to{transform:scale(1);}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-poster, .hero-video{animation:rdPosterIn 1600ms var(--ease-out) both;}
+  .hero > .eyebrow{animation:rdHeroIn 700ms var(--ease-out) 60ms both;}
+  .hero > h1{animation:rdHeroIn 800ms var(--ease-out) 130ms both;}
+  .hero > p{animation:rdHeroIn 700ms var(--ease-out) 240ms both;}
+  .hero > .hero-ctas{animation:rdHeroIn 700ms var(--ease-out) 310ms both;}
+}
+
+/* ---------- Cifras ---------- */
+.stats{
+  position:relative;z-index:3;
+  margin-top:-56px;margin-left:var(--gutter);margin-right:var(--gutter);
+  padding:0;border:1px solid var(--hairline-strong);border-radius:18px;overflow:hidden;
+  background:rgba(22,22,22,0.78);
+  -webkit-backdrop-filter:saturate(160%) blur(20px);backdrop-filter:saturate(160%) blur(20px);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,0.9);
+}
+.stat{padding:26px 16px;text-align:left;padding-left:28px;}
+.stat + .stat{border-left:1px solid var(--hairline);}
+.stat .num{font-size:40px;line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
+.stat .label{font-size:13px;margin-top:8px;color:var(--text-2);}
+
+/* ---------- Secciones ---------- */
+section.block{padding-top:112px;padding-bottom:112px;}
+section.block + section.block{border-top:1px solid var(--hairline);}
+.stats + section.block{border-top:none;padding-top:120px;}
+
+/* ---------- Tarjetas (proyectos, flota, por qué, en acción) ---------- */
+.project-card, .fleet-card, .why-card, .blog-card, .svc-job, .svc-steps li, .coverage-panel, .timeline-item{
+  background:linear-gradient(180deg, var(--surface-2), var(--surface-1));
+  border:1px solid var(--hairline);border-radius:var(--radius);
+  box-shadow:var(--shadow-card);
+  transition:transform 200ms var(--ease-out), border-color 200ms ease;
+}
+.projects-grid, .action-grid, .why-grid{gap:16px;}
+.fleet-grid{gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));}
+@media (max-width:1100px){.fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+.project-img, .fleet-img{position:relative;}
+.project-img img, .fleet-img img, .action-card img{
+  transition:transform 600ms var(--ease-out);
+}
+/* Con mouse: la tarjeta no salta, la foto se acerca apenas */
+@media (hover:hover) and (pointer:fine){
+  .project-card:hover, .fleet-card:hover, .why-card:hover, .blog-card:hover{transform:none;border-color:rgba(255,193,7,0.45);}
+  .project-card:hover .project-img img, .fleet-card:hover .fleet-img img, .action-card:hover img{transform:scale(1.04);}
+}
+/* Al presionar (mouse o dedo): se hunde un poco, como un botón */
+.project-card:active, .fleet-card:active, .why-card:active, .blog-card:active, a.fleet-card:active, .cat-card:active{
+  transform:scale(0.98);transition-duration:100ms;
+}
+.project-img{aspect-ratio:4/3;}
+.project-info, .fleet-info{padding:18px 20px 20px;}
+.project-info h3{font-size:21px;line-height:1.15;letter-spacing:-0.01em;margin-bottom:8px;}
+.project-info .specs, .fleet-info .specs{font-size:13px;line-height:1.5;color:var(--text-2);}
+.fleet-info .cap{
+  display:inline-block;font-size:11px;letter-spacing:0.08em;
+  padding:3px 8px;border-radius:6px;background:var(--gold-soft);
+}
+.fleet-info h3{font-size:22px;letter-spacing:-0.01em;margin:10px 0 6px;}
+.fleet-card .fleet-info::after, a.project-card .project-info::after{
+  font-size:13px;margin-top:14px;opacity:1;
+  transition:transform 200ms var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){
+  .fleet-card:hover .fleet-info::after, a.project-card:hover .project-info::after{transform:translateX(3px);}
+}
+
+.why-card{padding:28px;}
+.why-icon{border-radius:12px;background:var(--gold-soft);border-color:rgba(255,193,7,0.25);}
+.why-card h3{font-size:22px;letter-spacing:-0.01em;}
+.why-card p{font-size:14px;color:var(--text-2);}
+
+.action-card{border-radius:var(--radius);border-color:var(--hairline);aspect-ratio:4/5;padding:22px;}
+.action-card h3{font-size:22px;line-height:1.15;}
+.action-card .tag, .cov-tag{border-radius:999px;padding:5px 12px;}
+
+/* Servicios en píldoras */
+.clients-row{gap:10px;}
+.client-chip{
+  border:1px solid var(--hairline-strong);border-radius:999px;padding:10px 18px;
+  background:rgba(255,255,255,0.02);font-size:13px;
+}
+
+/* ---------- Franja de emergencia ---------- */
+.rescue{
+  margin:0 var(--gutter);border-radius:20px;padding:40px 44px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, #FFD54F 0%, rgba(255,213,79,0) 55%),
+    linear-gradient(100deg, var(--gold), var(--dark-gold));
+  box-shadow:0 1px 0 rgba(255,255,255,0.5) inset, 0 30px 60px -30px rgba(255,193,7,0.45);
+}
+.rescue h2, .rescue h3{font-size:30px;letter-spacing:-0.015em;}
+.rescue p{font-size:15px;}
+.rescue .btn-dark{min-height:52px;padding:0 26px;font-size:16px;}
+
+/* ---------- Mapa ---------- */
+.coverage-panel{padding:28px;}
+.coverage-provs button, .coverage-zoom{transition:transform 160ms var(--ease-out), border-color 200ms ease, color 200ms ease, background-color 200ms ease;}
+.cov-list button{border-radius:10px;border-color:var(--hairline-strong);}
+
+/* ---------- Formulario ---------- */
+.quote-section{
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255,193,7,0.07), rgba(255,193,7,0) 60%),
+    #111;
+}
+.quote-info h2{font-size:clamp(30px, 3.4vw, 44px);line-height:1.05;letter-spacing:-0.015em;}
+form.quote-form{gap:16px;}
+form.quote-form input:not([type=checkbox]), form.quote-form select, form.quote-form textarea{
+  min-height:46px;border-radius:10px;background:#0B0B0B;border-color:var(--hairline-strong);
+  font-size:15px;padding:12px 14px;
+  transition:border-color 150ms ease, box-shadow 150ms ease;
+}
+form.quote-form textarea{min-height:110px;}
+form.quote-form input:focus, form.quote-form select:focus, form.quote-form textarea:focus{
+  border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,193,7,0.15);
+}
+.btn-submit{min-height:50px;}
+
+/* ---------- Pie de página ---------- */
+.footer-main{padding-top:72px;}
+.footer-grid h2, .footer-grid h3, .footer-grid h4{font-size:13px;letter-spacing:0.12em;text-transform:uppercase;}
+
+/* ---------- Botón de WhatsApp ---------- */
+.whatsapp-fab{
+  right:max(20px, env(safe-area-inset-right));bottom:max(20px, env(safe-area-inset-bottom));
+  box-shadow:0 10px 30px -6px rgba(37,211,102,0.55), 0 2px 6px rgba(0,0,0,0.4);
+  transition:transform 160ms var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){.whatsapp-fab:hover{transform:scale(1.05);}}
+.whatsapp-fab:active{transform:scale(0.94);}
+
+/* ---------- Menú móvil: cajón con curva de iOS; cerrar es más rápido ---------- */
+.mobile-nav{
+  background:rgba(14,14,14,0.96);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-left:1px solid var(--hairline-strong);
+  padding-bottom:max(24px, env(safe-area-inset-bottom));
+  transition:transform 240ms var(--ease-out), visibility 0s linear 240ms;
+}
+.mobile-nav.open{transition:transform 420ms var(--ease-drawer);}
+.mobile-nav a, .mobile-dropdown-toggle{font-size:18px;padding:16px 4px;}
+.mobile-nav-backdrop{
+  background:rgba(0,0,0,0.5);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:opacity 240ms ease;
+}
+.mobile-nav-backdrop.open{transition-duration:360ms;}
+.hamburger span{transition:transform 240ms var(--ease-out), opacity 200ms ease;}
+
+/* ---------- Páginas internas ---------- */
+.page-hero{padding-top:72px;padding-bottom:56px;}
+.page-hero h1{font-size:clamp(34px, 4.2vw, 56px);max-width:18ch;}
+.svc-figure img{border-radius:var(--radius);border-color:var(--hairline-strong);}
+.svc-steps li::before{font-size:40px;letter-spacing:-0.02em;}
+.faq summary::after{transition:transform 200ms var(--ease-out);}
+.faq details[open] summary::after{content:'+';transform:rotate(45deg);}
+.cat-card{transition:transform 200ms var(--ease-out);}
+
+/* ---------- Aparición al bajar (una vez por elemento) ----------
+   Solo se ocultan si el código lo activa (sin JavaScript todo se ve).
+   Movimiento corto (16 px) con curva de salida fuerte; las tarjetas de una
+   misma fila entran escalonadas con pasos cortos y no uniformes. */
+.rv{opacity:0;transform:translateY(16px);}
+.rv.is-in{
+  opacity:1;transform:none;
+  transition:opacity 600ms var(--ease-out), transform 700ms var(--ease-out);
+  transition-delay:var(--rv-d, 0ms);
+}
+.rv-img{clip-path:inset(0 0 100% 0);}
+.rv-img.is-in{clip-path:inset(0 0 0 0);transition:clip-path 900ms var(--ease-in-out);transition-delay:var(--rv-d, 0ms);}
+@media (prefers-reduced-motion:reduce){
+  .rv{transform:none;}
+  .rv.is-in{transition:opacity 300ms ease;}
+  .rv-img, .rv-img.is-in{clip-path:none;}
+}
+
+/* ---------- Celular ---------- */
+@media (max-width:900px){
+  :root{--gutter:20px;}
+  .hero{min-height:min(86svh, 720px);padding-top:80px;padding-bottom:88px;}
+  h1{font-size:clamp(36px, 10vw, 48px);}
+  .hero p{font-size:16px;}
+  .stats{margin-top:-44px;grid-template-columns:repeat(2,1fr);gap:0;}
+  .stat{padding:20px 18px;}
+  .stat + .stat{border-left:none;}
+  .stat:nth-child(even){border-left:1px solid var(--hairline);}
+  .stat:nth-child(n+3){border-top:1px solid var(--hairline);}
+  .stat .num{font-size:32px;}
+  section.block{padding-top:72px;padding-bottom:72px;}
+  .stats + section.block{padding-top:80px;}
+  .section-sub{margin-bottom:28px;font-size:15px;}
+  .fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .fleet-info{padding:12px 12px 14px;}
+  .fleet-info h3{font-size:18px;}
+  .action-card{aspect-ratio:4/3;}
+  .rescue{padding:28px 22px;border-radius:16px;}
+  .rescue h2, .rescue h3{font-size:24px;}
+  .rescue .btn-dark{width:100%;}
+  .hero-ctas a{flex:1 1 auto;}
+}
+@media (max-width:560px){
+  h1{font-size:clamp(34px, 10.5vw, 44px);}
+  .stat .num{font-size:28px;}
+}
