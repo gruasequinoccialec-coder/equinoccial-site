@@ -1,9 +1,9 @@
 {
-  // Copia del sitio en Cloudflare (ver "Publicar en Cloudflare" en AGENTS.md).
+  // Sitio en vivo en Cloudflare (ver "Alojamiento en Cloudflare" en AGENTS.md).
   "name": "equinoccial-site",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
-  // Dirección de prueba *.workers.dev. El dominio se conecta aparte, con aprobación.
+  // Dirección de prueba *.workers.dev. Las rutas del dominio se administran en Cloudflare.
   "workers_dev": true,
   "assets": {
     "directory": "./docs",

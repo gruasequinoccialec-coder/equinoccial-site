@@ -69,7 +69,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   publicar-cloudflare:
-    # Copia del sitio en Cloudflare. Apagado hasta crear la variable CLOUDFLARE_ACTIVO = si
+    # Publica el sitio en vivo, que se sirve desde Cloudflare. Necesita la variable CLOUDFLARE_ACTIVO = si
     # y los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID (ver AGENTS.md).
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACTIVO == 'si'
     needs: revisar
