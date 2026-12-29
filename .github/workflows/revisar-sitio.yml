@@ -48,6 +48,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+          # Sin esto se omite la carpeta .well-known (security.txt)
+          include-hidden-files: true
 
   publicar:
     # Solo publica cambios de main, y solo si la revisión pasó.
