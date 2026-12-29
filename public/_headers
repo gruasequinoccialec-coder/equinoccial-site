@@ -1,0 +1,6 @@
+# Solo lo usa Cloudflare (GitHub Pages lo ignora).
+/*
+  Cache-Control: public, max-age=600
+
+https://:proyecto.:cuenta.workers.dev/*
+  X-Robots-Tag: noindex

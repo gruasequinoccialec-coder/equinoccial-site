@@ -1,0 +1,16 @@
+{
+  // Copia del sitio en Cloudflare (ver "Publicar en Cloudflare" en AGENTS.md).
+  "name": "equinoccial-site",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Dirección de prueba *.workers.dev. El dominio se conecta aparte, con aprobación.
+  "workers_dev": true,
+  "assets": {
+    "directory": "./docs",
+    "binding": "ASSETS",
+    // Conserva las direcciones actuales (/flota.html), que son las que Google conoce.
+    "html_handling": "none",
+    // Lo demás sale directo como archivo: gratis y sin límite de visitas.
+    "run_worker_first": ["/", "/assets/img/*.mp4"]
+  }
+}

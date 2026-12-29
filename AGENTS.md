@@ -69,6 +69,16 @@ Basta con subir los cambios de los archivos fuente a `main` (con `git push` o ed
 
 Desde la laptop se sigue recomendando `npm run build` y `npm test` antes de subir, y hacer commit también de `docs/` para que quede al día en el repositorio (sirve de respaldo). Si `docs/` en el repositorio queda desactualizado (por ejemplo, tras editar en github.com), no afecta al sitio publicado: lo que se publica siempre es lo que arma GitHub Actions.
 
+## Publicar en Cloudflare (preparado, sin activar)
+
+Motivo: el 29-dic-2026 un proveedor de internet de Ecuador dejó de llegar a las IP de GitHub Pages y el sitio no abría desde esa conexión, que sí llegaba a Cloudflare.
+
+- `wrangler.jsonc` y `cloudflare/worker.js` sirven el mismo `docs/` desde Cloudflare con las mismas direcciones (`/flota.html` y `/flota`), la página 404 y entrega de videos por partes (la necesita Safari). `public/_headers` solo lo lee Cloudflare.
+- El trabajo `publicar-cloudflare` está apagado hasta crear en GitHub la variable `CLOUDFLARE_ACTIVO` = `si` y los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`. GitHub Pages se sigue publicando igual, como respaldo.
+- **Conectar el dominio cambia la regla de nube gris: solo con aprobación de Alexander.** Antes de hacerlo, comprobar que el certificado universal de Cloudflare esté "Active", el modo SSL en "Full (strict)", "Always Use HTTPS" activado y "Email Address Obfuscation" desactivado. Luego crear las rutas `gruasequinoccial.com/*` y `www.gruasequinoccial.com/*` hacia `equinoccial-site` y pasar a naranja solo los registros web (A/AAAA de la raíz y `www`). No tocar MX, TXT ni CAA.
+- Para volver atrás: poner esos registros otra vez en nube gris. Con la nube naranja, GitHub podría no renovar su certificado; si ya venció, hay que esperar a que lo emita de nuevo.
+- Probar en local: `npm run build` y `npx wrangler dev`.
+
 ## Decisiones del cliente y pendientes
 
 ### Decisiones del cliente
