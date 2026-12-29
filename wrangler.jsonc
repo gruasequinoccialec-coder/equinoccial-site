@@ -11,6 +11,6 @@
     // Conserva las direcciones actuales (/flota.html), que son las que Google conoce.
     "html_handling": "none",
     // Lo demás sale directo como archivo: gratis y sin límite de visitas.
-    "run_worker_first": ["/", "/assets/img/*.mp4"]
+    "run_worker_first": ["/", "/*.html", "/assets/img/*.mp4"]
   }
 }

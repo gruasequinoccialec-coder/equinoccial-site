@@ -1,4 +1,4 @@
-// Hace que Cloudflare responda igual que GitHub Pages. Solo corre en la portada,
+// Hace que Cloudflare responda igual que GitHub Pages. Solo corre en las páginas,
 // en los videos y cuando no existe un archivo con la dirección pedida.
 const DOMINIO = "gruasequinoccial.com";
 
@@ -16,6 +16,11 @@ export default {
 
     if (url.pathname === "/") return pedir("/index.html");
     if (url.pathname.endsWith(".mp4")) return video(request, env);
+
+    if (url.pathname.endsWith(".html")) {
+      const pagina = await pedir(url.pathname);
+      if (pagina.status !== 404) return pagina;
+    }
 
     // /flota también abre /flota.html, como en GitHub Pages
     if (!/[./]$|\.[^/]+$/.test(url.pathname)) {
