@@ -311,12 +311,14 @@ form.quote-form input:focus, form.quote-form select:focus, form.quote-form texta
   transition:opacity 600ms var(--ease-out), transform 700ms var(--ease-out);
   transition-delay:var(--rv-d, 0ms);
 }
-.rv-img{clip-path:inset(0 0 100% 0);}
-.rv-img.is-in{clip-path:inset(0 0 0 0);transition:clip-path 900ms var(--ease-in-out);transition-delay:var(--rv-d, 0ms);}
+/* El recorte va en la foto y no en la tarjeta: una tarjeta recortada por completo
+   no "se ve" para el detector de aparición y nunca se mostraría. */
+.rv-img img{clip-path:inset(0 0 100% 0);}
+.rv-img.is-in img{clip-path:inset(0 0 0 0);transition:clip-path 900ms var(--ease-in-out), transform 600ms var(--ease-out);transition-delay:var(--rv-d, 0ms), 0ms;}
 @media (prefers-reduced-motion:reduce){
   .rv{transform:none;}
   .rv.is-in{transition:opacity 300ms ease;}
-  .rv-img, .rv-img.is-in{clip-path:none;}
+  .rv-img img, .rv-img.is-in img{clip-path:none;}
 }
 
 /* ---------- Celular ---------- */

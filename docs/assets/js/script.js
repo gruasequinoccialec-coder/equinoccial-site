@@ -472,6 +472,5 @@
       if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  items.forEach(function(el){ if(!el.classList.contains('action-card')) el.classList.add('rv'); io.observe(el); });
-  document.querySelectorAll('.action-card').forEach(function(el){ io.observe(el); });
+  items.forEach(function(el){ el.classList.add('rv'); io.observe(el); });
 })();

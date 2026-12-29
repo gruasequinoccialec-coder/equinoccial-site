@@ -156,6 +156,16 @@ for (const [nombre, viewport, movil] of [["celular", { width: 390, height: 844 }
   const maxMs = await page.evaluate(() => Math.max(0, ...window.__lentos));
   if (maxMs > 200) fallo(`un toque tardó ${maxMs} ms en responder (debería ser menos de 200 ms)`);
   else ok(`respuesta a toques y clics: la más lenta tardó ${maxMs} ms`);
+  // Aparición al bajar: después de recorrer la página, nada debe quedar oculto
+  for (const p of ["index.html", "alquiler-gruas-telescopicas.html", "flota.html"]) {
+    await page.goto(BASE + p, { waitUntil: "load" });
+    const alto = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= alto; y += 400) { await page.evaluate((y) => window.scrollTo(0, y), y); await page.waitForTimeout(60); }
+    await page.waitForTimeout(500);
+    const ocultos = await page.evaluate(() => [...document.querySelectorAll(".rv, .rv-img")].filter((e) => !e.classList.contains("is-in")).length);
+    if (ocultos) fallo(`${p}: ${ocultos} bloque(s) quedan ocultos al bajar (aparición al bajar)`);
+    else ok(`${p}: todo aparece al bajar`);
+  }
   await ctx.close();
 }
 await browser.close();
